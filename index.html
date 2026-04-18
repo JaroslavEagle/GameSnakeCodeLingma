@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Snake</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Главное меню -->
+        <div id="main-menu" class="menu active">
+            <h1 class="neon-title">NEON SNAKE</h1>
+            <div class="menu-buttons">
+                <button id="start-btn" class="neon-button">Начать игру</button>
+                <button id="settings-btn" class="neon-button">Настройки</button>
+                <button id="stats-btn" class="neon-button">Статистика</button>
+            </div>
+            <div class="high-score-display">
+                <p>Рекорд: <span id="menu-best-score">0</span></p>
+            </div>
+        </div>
+
+        <!-- Игровой экран -->
+        <div id="game-screen" class="screen">
+            <canvas id="gameCanvas"></canvas>
+            
+            <!-- HUD -->
+            <div id="hud">
+                <div class="hud-item">
+                    <span class="label">Счет:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="label">Уровень:</span>
+                    <span id="level">1</span>
+                </div>
+                <div class="hud-item">
+                    <span class="label">Комбо:</span>
+                    <span id="combo">x1.0</span>
+                </div>
+                <div id="powerup-timer" class="hidden"></div>
+            </div>
+
+            <!-- Пауза -->
+            <div id="pause-menu" class="overlay hidden">
+                <h2>ПАУЗА</h2>
+                <button id="resume-btn" class="neon-button">Продолжить</button>
+                <button id="quit-btn" class="neon-button">Выйти в меню</button>
+            </div>
+
+            <!-- Game Over -->
+            <div id="game-over" class="overlay hidden">
+                <h2>ИГРА ОКОНЧЕНА</h2>
+                <div class="final-stats">
+                    <p>Счет: <span id="final-score">0</span></p>
+                    <p>Длина змейки: <span id="final-length">0</span></p>
+                    <p>Уровень: <span id="final-level">1</span></p>
+                    <p>Макс. комбо: <span id="final-combo">x1.0</span></p>
+                </div>
+                <button id="restart-btn" class="neon-button">Играть снова</button>
+                <button id="menu-btn" class="neon-button">В меню</button>
+            </div>
+        </div>
+
+        <!-- Настройки -->
+        <div id="settings-screen" class="menu hidden">
+            <h2>НАСТРОЙКИ</h2>
+            <div class="settings-group">
+                <label>
+                    Громкость музыки:
+                    <input type="range" id="music-volume" min="0" max="100" value="50">
+                    <span id="music-value">50%</span>
+                </label>
+                <label>
+                    Громкость эффектов:
+                    <input type="range" id="sfx-volume" min="0" max="100" value="70">
+                    <span id="sfx-value">70%</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="screen-shake" checked>
+                    Тряска экрана
+                </label>
+                <label>
+                    Качество частиц:
+                    <select id="particle-quality">
+                        <option value="low">Низкое</option>
+                        <option value="medium" selected>Среднее</option>
+                        <option value="high">Высокое</option>
+                    </select>
+                </label>
+                <label>
+                    Управление:
+                    <select id="control-scheme">
+                        <option value="arrows">Стрелки</option>
+                        <option value="wasd">WASD</option>
+                    </select>
+                </label>
+            </div>
+            <button id="settings-back" class="neon-button">Назад</button>
+        </div>
+
+        <!-- Статистика -->
+        <div id="stats-screen" class="menu hidden">
+            <h2>СТАТИСТИКА</h2>
+            <div class="stats-list">
+                <div class="stat-item">
+                    <span class="stat-label">Всего игр:</span>
+                    <span id="total-games" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Всего съедено:</span>
+                    <span id="total-food" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Порталов использовано:</span>
+                    <span id="total-portals" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Лучшее комбо:</span>
+                    <span id="best-combo" class="stat-value">x1.0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Время игры:</span>
+                    <span id="total-time" class="stat-value">0м</span>
+                </div>
+            </div>
+            <button id="stats-back" class="neon-button">Назад</button>
+        </div>
+    </div>
+
+    <script src="js/audio.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/systems.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

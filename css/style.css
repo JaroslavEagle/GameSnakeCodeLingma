@@ -1,0 +1,330 @@
+/* Neon Snake - Основные стили */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+    color: #fff;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 100vh;
+    max-height: 600px;
+}
+
+/* Неоновые заголовки */
+.neon-title {
+    font-size: 4em;
+    text-align: center;
+    color: #0ff;
+    text-shadow: 
+        0 0 10px #0ff,
+        0 0 20px #0ff,
+        0 0 40px #0ff,
+        0 0 80px #0ff;
+    animation: pulse 2s ease-in-out infinite;
+    margin-bottom: 50px;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+/* Меню */
+.menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(10, 10, 10, 0.95);
+    z-index: 100;
+    transition: opacity 0.3s ease;
+}
+
+.menu.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.menu.active {
+    display: flex;
+    opacity: 1;
+}
+
+.menu h2 {
+    font-size: 2.5em;
+    color: #f0f;
+    text-shadow: 0 0 20px #f0f;
+    margin-bottom: 40px;
+}
+
+/* Кнопки меню */
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.neon-button {
+    padding: 15px 40px;
+    font-size: 1.2em;
+    font-family: 'Courier New', monospace;
+    background: transparent;
+    border: 2px solid #0ff;
+    color: #0ff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.neon-button:hover {
+    background: rgba(0, 255, 255, 0.1);
+    box-shadow: 
+        0 0 20px rgba(0, 255, 255, 0.6),
+        inset 0 0 20px rgba(0, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.neon-button:active {
+    transform: scale(0.98);
+}
+
+/* Отображение рекорда */
+.high-score-display {
+    margin-top: 30px;
+    font-size: 1.3em;
+    color: #0f0;
+    text-shadow: 0 0 10px #0f0;
+}
+
+/* Игровой экран */
+.screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0a 100%);
+}
+
+/* HUD */
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.hud-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hud-item .label {
+    font-size: 0.9em;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.hud-item span:not(.label) {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff;
+}
+
+#combo {
+    color: #ff0 !important;
+    text-shadow: 0 0 10px #ff0 !important;
+}
+
+#powerup-timer {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #80f;
+    border-radius: 5px;
+    color: #80f;
+    text-shadow: 0 0 10px #80f;
+    font-size: 1.1em;
+}
+
+#powerup-timer.hidden {
+    display: none;
+}
+
+/* Оверлеи (пауза, game over) */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    backdrop-filter: blur(5px);
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay h2 {
+    font-size: 3em;
+    color: #f00;
+    text-shadow: 0 0 30px #f00;
+    margin-bottom: 30px;
+    animation: glitch 0.3s ease-in-out;
+}
+
+@keyframes glitch {
+    0%, 100% { transform: translate(0); }
+    20% { transform: translate(-5px, 5px); }
+    40% { transform: translate(5px, -5px); }
+    60% { transform: translate(-5px, -5px); }
+    80% { transform: translate(5px, 5px); }
+}
+
+.final-stats {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.final-stats p {
+    font-size: 1.3em;
+    margin: 10px 0;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff;
+}
+
+/* Настройки */
+.settings-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+    min-width: 300px;
+}
+
+.settings-group label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 1.1em;
+    color: #0ff;
+}
+
+.settings-group input[type="range"] {
+    width: 100%;
+    accent-color: #0ff;
+}
+
+.settings-group select {
+    padding: 8px;
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid #0ff;
+    color: #0ff;
+    font-family: 'Courier New', monospace;
+    cursor: pointer;
+}
+
+.settings-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #0ff;
+}
+
+/* Статистика */
+.stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+    min-width: 350px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: rgba(0, 255, 255, 0.05);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 5px;
+}
+
+.stat-label {
+    color: #888;
+    font-size: 1.1em;
+}
+
+.stat-value {
+    color: #0ff;
+    font-weight: bold;
+    text-shadow: 0 0 10px #0ff;
+    font-size: 1.2em;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    .neon-title {
+        font-size: 2.5em;
+    }
+    
+    .menu h2 {
+        font-size: 1.8em;
+    }
+    
+    .neon-button {
+        padding: 12px 30px;
+        font-size: 1em;
+    }
+    
+    #hud {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+    }
+    
+    .hud-item span:not(.label) {
+        font-size: 1.3em;
+    }
+}
